@@ -13,7 +13,99 @@
 
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="intro-active">
+
+
+    <!-- INTERACTIVE CEBU ADVENTURE INTRO -->
+    <section class="intro-screen" id="introScreen" aria-label="Interactive Cebu adventure welcome screen">
+        <div class="intro-topline">
+            <span class="quest-brand">✦ CEBU SIDE QUEST ✦</span>
+            <span class="quest-step">BEFORE THE PORTFOLIO, LET'S PLAY</span>
+        </div>
+
+        <div class="quest-heading">
+            <span class="quest-kicker">YOUR NEXT ADVENTURE IS WAITING</span>
+            <h1>Hey, explorer! <span>🌴</span><br>Ready to unlock <em>Cebu?</em></h1>
+            <p>Collect all 3 travel stamps to open my educational tour portfolio.</p>
+        </div>
+
+        <div class="quest-game">
+            <div class="quest-map-panel">
+                <div class="map-sky">
+                    <span class="map-sun">☀</span>
+                    <span class="map-cloud cloud-one">☁</span>
+                    <span class="map-cloud cloud-two">☁</span>
+                    <div class="map-island island-back"></div>
+                    <div class="map-island island-front"></div>
+                    <div class="map-sea sea-one"></div>
+                    <div class="map-sea sea-two"></div>
+                    <div class="map-route-line"></div>
+                    <span class="map-plane">✈</span>
+                    <span class="map-palm palm-left">🌴</span>
+                    <span class="map-palm palm-right">🌴</span>
+                    <span class="map-pin pin-one">📍</span>
+                    <span class="map-pin pin-two">📍</span>
+                    <span class="map-pin pin-three">📍</span>
+                    <span class="map-caption">CEBU, PHILIPPINES</span>
+                </div>
+                <div class="map-bottomline">
+                    <span>✦ YOUR LITTLE CEBU ADVENTURE MAP</span>
+                    <span>BSIT • 3D</span>
+                </div>
+            </div>
+
+            <div class="quest-stops-panel">
+                <div class="stops-title">
+                    <div>
+                        <span class="quest-kicker">THE STAMP CHALLENGE</span>
+                        <h2>Tap to collect!</h2>
+                    </div>
+                    <div class="stamp-counter" id="stampCounter"><strong>0</strong><span>/ 3</span></div>
+                </div>
+
+                <div class="stamp-progress" aria-label="Travel stamp progress">
+                    <span id="stampProgress"></span>
+                </div>
+
+                <div class="stamp-list">
+                    <button class="stamp-card" type="button" data-stamp="0">
+                        <span class="stamp-icon">🏛️</span>
+                        <span class="stamp-info"><b>Mactan Shrine</b><small>A glimpse of history</small></span>
+                        <span class="stamp-status">＋</span>
+                    </button>
+                    <button class="stamp-card" type="button" data-stamp="1">
+                        <span class="stamp-icon">⛪</span>
+                        <span class="stamp-info"><b>Sto. Niño Church</b><small>A meaningful stop</small></span>
+                        <span class="stamp-status">＋</span>
+                    </button>
+                    <button class="stamp-card" type="button" data-stamp="2">
+                        <span class="stamp-icon">🎡</span>
+                        <span class="stamp-info"><b>Anjo World</b><small>Fun and good memories</small></span>
+                        <span class="stamp-status">＋</span>
+                    </button>
+                </div>
+
+                <div class="quest-message" id="questMessage" aria-live="polite">
+                    <span>💡</span> Psst... tap each stop to collect its stamp!
+                </div>
+            </div>
+        </div>
+
+        <div class="quest-footer">
+            <div class="quest-passenger">
+                <span class="passenger-avatar">✈</span>
+                <span><small>TRAVELER</small><b>JENNIELYN A. · BSIT-3D</b></span>
+            </div>
+            <button class="intro-enter" id="enterPortfolio" type="button" disabled>
+                COLLECT 3 STAMPS FIRST <span>🔒</span>
+            </button>
+        </div>
+        <div class="intro-footnote">✦ EXPLORE • DISCOVER • MAKE MEMORIES ✦</div>
+    </section>
+
+    <button class="replay-intro" id="replayIntro" type="button" aria-label="Replay welcome intro">
+        <span>↻</span> Replay intro
+    </button>
 
     <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -33,6 +125,7 @@
                 <li><a href="#about" class="nav-link">About Me</a></li>
                 <li><a href="#companies" class="nav-link">Tour Stops</a></li>
                 <li><a href="#destinations" class="nav-link">Destinations</a></li>
+                <li><a href="#certificates" class="nav-link">Certificates</a></li>
                 <li><a href="#journal" class="nav-link">Reflections</a></li>
             </ul>
         </nav>
@@ -60,8 +153,10 @@
                     </h1>
 
                     <p class="hero-description">
-                        A little journey filled with new discoveries, meaningful
-                        experiences, and memories that go beyond the classroom.
+                        Welcome to my little corner of memories! Come along as I
+                        share a journey filled with new discoveries, exciting
+                        experiences, unexpected lessons, and moments worth
+                        remembering. This is where learning meets adventure!
                     </p>
 
                     <div class="hero-buttons">
@@ -80,7 +175,7 @@
                     </div>
                 </div>
 
-                <!-- DECORATIVE TEXT-BASED HERO PANEL -->
+                <!-- DECORATIVE HERO PANEL -->
                 <div class="hero-art reveal">
 
                     <div class="art-card main-art-card">
@@ -165,6 +260,12 @@
                             different companies to exploring memorable places,
                             each stop gave me something new to learn and remember.
                         </p>
+
+                        <p>
+                            Think of this as my digital scrapbook — a little
+                            collection of learning, laughter, discoveries, and
+                            memories that I will always look back on.
+                        </p>
                     </div>
 
                     <div class="about-details">
@@ -221,20 +322,17 @@
                             <img src="images/companies/mariosoft-1.jpg" alt="Mariosoft Solutions" class="active">
                             <img src="images/companies/mariosoft-2.jpg" alt="Mariosoft Solutions visit">
                             <img src="images/companies/mariosoft-3.jpg" alt="Mariosoft Solutions experience">
-
                             <span class="image-count">01 / 03</span>
                         </div>
 
                         <div class="card-content">
                             <span class="card-category">COMPANY VISIT</span>
                             <h3>Mariosoft Solutions</h3>
-
                             <p>
                                 An opportunity to observe a technology-focused
                                 workplace and gain a better understanding of
                                 the professional environment.
                             </p>
-
                             <button class="view-photos" type="button">
                                 View Photos <span>↗</span>
                             </button>
@@ -248,20 +346,17 @@
                             <img src="images/companies/cubework-1.jpg" alt="Cubeworks" class="active">
                             <img src="images/companies/cubeworks-2.jpg" alt="Cubeworks visit">
                             <img src="images/companies/cubework-3.jpg" alt="Cubeworks experience">
-
                             <span class="image-count">02 / 06</span>
                         </div>
 
                         <div class="card-content">
                             <span class="card-category">COMPANY VISIT</span>
                             <h3>Cubeworks</h3>
-
                             <p>
                                 A visit that allowed us to experience a
                                 professional workspace and see how people
                                 work together in an actual setting.
                             </p>
-
                             <button class="view-photos" type="button">
                                 View Photos <span>↗</span>
                             </button>
@@ -275,20 +370,17 @@
                             <img src="images/companies/rivan-1.jpg" alt="Rivan IT" class="active">
                             <img src="images/companies/rivan-2.jpg" alt="Rivan IT visit">
                             <img src="images/companies/rivan-3.jpg" alt="Rivan IT experience">
-
                             <span class="image-count">03 / 06</span>
                         </div>
 
                         <div class="card-content">
                             <span class="card-category">COMPANY VISIT</span>
                             <h3>Rivan IT</h3>
-
                             <p>
                                 A chance to learn about the IT workplace and
                                 understand how classroom knowledge connects
                                 to real-world experience.
                             </p>
-
                             <button class="view-photos" type="button">
                                 View Photos <span>↗</span>
                             </button>
@@ -302,20 +394,17 @@
                             <img src="images/companies/mata-1.jpg" alt="Mata Technologies" class="active">
                             <img src="images/companies/mata-2.jpg" alt="Mata Technologies visit">
                             <img src="images/companies/mata-3.jpg" alt="Mata Technologies experience">
-
                             <span class="image-count">04 / 06</span>
                         </div>
 
                         <div class="card-content">
                             <span class="card-category">COMPANY VISIT</span>
                             <h3>Mata Technologies</h3>
-
                             <p>
                                 An educational stop that gave us another
                                 perspective on technology and the
                                 professional world.
                             </p>
-
                             <button class="view-photos" type="button">
                                 View Photos <span>↗</span>
                             </button>
@@ -329,20 +418,17 @@
                             <img src="images/companies/sansan-1.jpg" alt="Sansan Global Development Center" class="active">
                             <img src="images/companies/sansan-2.jpg" alt="Sansan visit">
                             <img src="images/companies/sansan-3.jpg" alt="Sansan experience">
-
                             <span class="image-count">05 / 06</span>
                         </div>
 
                         <div class="card-content">
                             <span class="card-category">COMPANY VISIT</span>
                             <h3>Sansan Global Development Center</h3>
-
                             <p>
                                 A memorable visit that helped us appreciate
                                 the skills and teamwork involved in a
                                 professional development environment.
                             </p>
-
                             <button class="view-photos" type="button">
                                 View Photos <span>↗</span>
                             </button>
@@ -356,20 +442,17 @@
                             <img src="images/companies/planetarium-1.jpg" alt="Pag-asa Planetarium" class="active">
                             <img src="images/companies/planetarium-2.jpg" alt="Pag-asa Planetarium visit">
                             <img src="images/companies/planetarium-3.jpg" alt="Pag-asa Planetarium experience">
-
                             <span class="image-count">06 / 06</span>
                         </div>
 
                         <div class="card-content">
                             <span class="card-category">EDUCATIONAL VISIT</span>
                             <h3>Pag-asa Planetarium</h3>
-
                             <p>
                                 An interesting stop where we explored
                                 educational displays and experienced
                                 learning in a different setting.
                             </p>
-
                             <button class="view-photos" type="button">
                                 View Photos <span>↗</span>
                             </button>
@@ -408,13 +491,11 @@
                         <div class="card-content">
                             <span class="card-category">HISTORICAL LANDMARK</span>
                             <h3>Mactan Shrine</h3>
-
                             <p>
                                 A meaningful place to appreciate Cebu's
                                 history and remember an important part
                                 of the country's past.
                             </p>
-
                             <button class="view-photos" type="button">
                                 View Photos <span>↗</span>
                             </button>
@@ -433,13 +514,11 @@
                         <div class="card-content">
                             <span class="card-category">CULTURAL LANDMARK</span>
                             <h3>Sto. Niño Church</h3>
-
                             <p>
                                 A place rich in history and culture,
                                 giving us a glimpse of Cebu's heritage
                                 and traditions.
                             </p>
-
                             <button class="view-photos" type="button">
                                 View Photos <span>↗</span>
                             </button>
@@ -458,13 +537,11 @@
                         <div class="card-content">
                             <span class="card-category">LEISURE DESTINATION</span>
                             <h3>Anjo World</h3>
-
                             <p>
                                 A fun stop that added excitement,
                                 laughter, and memorable moments
                                 to our educational tour.
                             </p>
-
                             <button class="view-photos" type="button">
                                 View Photos <span>↗</span>
                             </button>
@@ -474,6 +551,64 @@
                 </div>
             </div>
         </section>
+
+
+        <!-- CERTIFICATES -->
+       
+
+<section id="certificates" class="certificate-section">
+    <div class="certificate-container">
+
+        <!-- LEFT SIDE: INTRODUCTION -->
+        <div class="certificate-intro">
+            <span class="certificate-eyebrow">
+                🏅 A KEEPSAKE FROM THE JOURNEY
+            </span>
+
+            <h2>
+                Proof of a journey.
+                <span>Lessons beyond the classroom.</span>
+            </h2>
+
+            <p>
+                Three days in Cebu, countless discoveries, and memories
+                worth keeping. From visiting different companies to
+                exploring the beauty of Cebu, this educational tour
+                gave me new knowledge, meaningful experiences, and
+                lessons that go beyond what I learn inside the classroom.
+            </p>
+
+            <p>
+                This certificate is more than an achievement.
+                It is a little reminder of the journey, the people,
+                and the experiences that made this trip memorable.
+            </p>
+
+            <div class="certificate-location">
+                <span>📍 Cebu City, Philippines</span>
+                <span>November 25–27, 2026</span>
+            </div>
+
+            <button class="certificate-link" id="viewCertificate" type="button">
+                VIEW FULL CERTIFICATE <span>↗</span>
+            </button>
+        </div>
+
+        <!-- RIGHT SIDE: CERTIFICATE -->
+        <div class="certificate-preview">
+            <div class="slideshow">
+                <img
+                    src="images/certificate/educ-tour-certificate.jpg"
+                    alt="Cebu Educational Tour Certificate"
+                    class="active"
+                    id="certificateImage"
+                    loading="lazy"
+                >
+            </div>
+        </div>
+
+    </div>
+</section>
 
 
         <!-- REFLECTIONS -->

@@ -1,6 +1,104 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
+
+    // =====================================
+    // INTRO SCREEN / REPLAY INTRO
+    // =====================================
+
+    const introScreen = document.getElementById("introScreen");
+    const enterPortfolioButton = document.getElementById("enterPortfolio");
+    const replayIntroButton = document.getElementById("replayIntro");
+    let introHideTimer = null;
+    const stampCards = document.querySelectorAll(".stamp-card");
+    const stampCounter = document.getElementById("stampCounter");
+    const stampProgress = document.getElementById("stampProgress");
+    const questMessage = document.getElementById("questMessage");
+    const stampCollected = new Set();
+    const stampMessages = [
+        "Mactan Shrine unlocked! History stop collected. 🏛️",
+        "Sto. Niño Church unlocked! Culture stop collected. ⛪",
+        "Anjo World unlocked! Fun stop collected. 🎡"
+    ];
+
+    function updateStampGame() {
+        const total = stampCollected.size;
+        if (stampCounter) stampCounter.innerHTML = "<strong>" + total + "</strong><span>/ 3</span>";
+        if (stampProgress) stampProgress.style.width = (total / 3 * 100) + "%";
+
+        if (total === 3) {
+            if (questMessage) questMessage.innerHTML = "<span>🎉</span> All stamps collected! Your Cebu story is ready.";
+            if (enterPortfolioButton) {
+                enterPortfolioButton.disabled = false;
+                enterPortfolioButton.innerHTML = 'UNLOCK MY PORTFOLIO <span>↗</span>';
+                enterPortfolioButton.classList.add("is-unlocked");
+            }
+            if (introScreen) introScreen.classList.add("quest-complete");
+        }
+    }
+
+    stampCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+            const stamp = Number(card.dataset.stamp);
+            if (stampCollected.has(stamp)) return;
+            stampCollected.add(stamp);
+            card.classList.add("collected");
+            card.querySelector(".stamp-status").textContent = "✓";
+            if (questMessage) questMessage.innerHTML = "<span>✨</span> " + stampMessages[stamp];
+            updateStampGame();
+        });
+    });
+
+    function closeIntro() {
+        if (!introScreen) return;
+        introScreen.classList.add("is-leaving");
+        document.body.classList.remove("intro-active");
+
+        if (replayIntroButton) replayIntroButton.classList.add("show");
+
+        window.clearTimeout(introHideTimer);
+        introHideTimer = window.setTimeout(function () {
+            introScreen.style.display = "none";
+            introScreen.setAttribute("aria-hidden", "true");
+            window.scrollTo({ top: 0, behavior: "auto" });
+        }, 600);
+    }
+
+    function replayIntro() {
+        if (!introScreen) return;
+        stampCollected.clear();
+        stampCards.forEach(function (card) {
+            card.classList.remove("collected");
+            const status = card.querySelector(".stamp-status");
+            if (status) status.textContent = "＋";
+        });
+        if (stampCounter) stampCounter.innerHTML = "<strong>0</strong><span>/ 3</span>";
+        if (stampProgress) stampProgress.style.width = "0%";
+        if (questMessage) questMessage.innerHTML = "<span>💡</span> Psst... tap each stop to collect its stamp!";
+        if (enterPortfolioButton) {
+            enterPortfolioButton.disabled = true;
+            enterPortfolioButton.innerHTML = 'COLLECT 3 STAMPS FIRST <span>🔒</span>';
+            enterPortfolioButton.classList.remove("is-unlocked");
+        }
+        introScreen.classList.remove("quest-complete");
+        window.clearTimeout(introHideTimer);
+        introScreen.style.display = "flex";
+        introScreen.setAttribute("aria-hidden", "false");
+        introScreen.classList.remove("is-leaving");
+        document.body.classList.add("intro-active");
+        if (replayIntroButton) replayIntroButton.classList.remove("show");
+        window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    if (enterPortfolioButton) {
+        enterPortfolioButton.addEventListener("click", closeIntro);
+    }
+
+    if (replayIntroButton) {
+        replayIntroButton.addEventListener("click", replayIntro);
+    }
+
+
     // =====================================
     // MOBILE NAVIGATION
     // =====================================
@@ -9,13 +107,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const navLinks = document.getElementById("navLinks");
     const navItems = document.querySelectorAll(".nav-link");
 
-    menuToggle.addEventListener("click", function () {
-        navLinks.classList.toggle("open");
-    });
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("open");
+        });
+    }
 
     navItems.forEach(function (link) {
         link.addEventListener("click", function () {
-            navLinks.classList.remove("open");
+            if (navLinks) navLinks.classList.remove("open");
         });
     });
 
@@ -37,7 +137,6 @@ document.addEventListener("DOMContentLoaded", function () {
         let timer = null;
 
         function showSlide(index) {
-
             images.forEach(function (image) {
                 image.classList.remove("active");
             });
@@ -59,7 +158,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         function startSlideshow() {
             if (timer || images.length <= 1) return;
-
             timer = setInterval(nextSlide, 1600);
         }
 
@@ -71,7 +169,6 @@ document.addEventListener("DOMContentLoaded", function () {
         slideshow.addEventListener("mouseenter", startSlideshow);
         slideshow.addEventListener("mouseleave", stopSlideshow);
 
-        // Touch support for mobile
         slideshow.addEventListener("touchstart", function () {
             startSlideshow();
         }, { passive: true });
@@ -101,22 +198,25 @@ document.addEventListener("DOMContentLoaded", function () {
     let currentPhotoIndex = 0;
 
     function displayLightboxPhoto() {
-
-        if (!currentPhotos.length) return;
+        if (!currentPhotos.length || !lightboxImage) return;
 
         const photo = currentPhotos[currentPhotoIndex];
 
         lightboxImage.src = photo.src;
         lightboxImage.alt = photo.alt;
-        lightboxCaption.textContent = photo.title;
 
-        lightboxCounter.textContent =
-            (currentPhotoIndex + 1) + " of " + currentPhotos.length;
+        if (lightboxCaption) {
+            lightboxCaption.textContent = photo.title;
+        }
+
+        if (lightboxCounter) {
+            lightboxCounter.textContent =
+                (currentPhotoIndex + 1) + " of " + currentPhotos.length;
+        }
     }
 
     function openLightbox(photos, index) {
-
-        if (!photos || photos.length === 0) return;
+        if (!lightbox || !photos || photos.length === 0) return;
 
         currentPhotos = photos;
         currentPhotoIndex = index;
@@ -125,58 +225,60 @@ document.addEventListener("DOMContentLoaded", function () {
 
         lightbox.classList.add("open");
         lightbox.setAttribute("aria-hidden", "false");
-
         document.body.classList.add("no-scroll");
     }
 
     function closeLightbox() {
+        if (!lightbox) return;
 
         lightbox.classList.remove("open");
         lightbox.setAttribute("aria-hidden", "true");
-
         document.body.classList.remove("no-scroll");
 
-        lightboxImage.src = "";
+        if (lightboxImage) {
+            lightboxImage.src = "";
+        }
     }
 
     function showNextPhoto() {
-
         if (!currentPhotos.length) return;
 
-        currentPhotoIndex =
-            (currentPhotoIndex + 1) % currentPhotos.length;
-
+        currentPhotoIndex = (currentPhotoIndex + 1) % currentPhotos.length;
         displayLightboxPhoto();
     }
 
     function showPreviousPhoto() {
-
         if (!currentPhotos.length) return;
 
         currentPhotoIndex =
-            (currentPhotoIndex - 1 + currentPhotos.length) %
-            currentPhotos.length;
+            (currentPhotoIndex - 1 + currentPhotos.length) % currentPhotos.length;
 
         displayLightboxPhoto();
     }
 
-    closeButton.addEventListener("click", closeLightbox);
-    nextButton.addEventListener("click", showNextPhoto);
-    previousButton.addEventListener("click", showPreviousPhoto);
+    if (closeButton) {
+        closeButton.addEventListener("click", closeLightbox);
+    }
 
+    if (nextButton) {
+        nextButton.addEventListener("click", showNextPhoto);
+    }
 
-    // Close when clicking outside the image
-    lightbox.addEventListener("click", function (event) {
+    if (previousButton) {
+        previousButton.addEventListener("click", showPreviousPhoto);
+    }
 
-        if (event.target === lightbox) {
-            closeLightbox();
-        }
-    });
+    if (lightbox) {
+        lightbox.addEventListener("click", function (event) {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+    }
 
 
     // =====================================
     // VIEW PHOTOS BUTTONS
-    // Each card opens only its own photos.
     // =====================================
 
     document.querySelectorAll(".view-photos").forEach(function (button) {
@@ -185,18 +287,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const card = button.closest(".place-card");
 
+            if (!card) return;
+
             const images = Array.from(
                 card.querySelectorAll(".slideshow img")
             );
 
-            const photos = images.map(function (image) {
+            const heading = card.querySelector("h3");
+            const title = heading ? heading.textContent : "Tour photos";
 
+            const photos = images.map(function (image) {
                 return {
                     src: image.src,
                     alt: image.alt,
-                    title: card.querySelector("h3").textContent
+                    title: title
                 };
-
             });
 
             openLightbox(photos, 0);
@@ -205,24 +310,43 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
+    // CERTIFICATE VIEWER
+    // =====================================
+
+    const certificateButton = document.getElementById("viewCertificate");
+    const certificateImage = document.getElementById("certificateImage");
+
+    function openCertificate() {
+
+        if (!certificateImage) return;
+
+        openLightbox([{
+            src: certificateImage.src,
+            alt: certificateImage.alt,
+            title: "Cebu Educational Tour Certificate"
+        }], 0);
+    }
+
+    if (certificateButton) {
+        certificateButton.addEventListener("click", openCertificate);
+    }
+
+    if (certificateImage) {
+        certificateImage.addEventListener("click", openCertificate);
+    }
+
+
+    // =====================================
     // KEYBOARD CONTROLS
     // =====================================
 
     document.addEventListener("keydown", function (event) {
 
-        if (!lightbox.classList.contains("open")) return;
+        if (!lightbox || !lightbox.classList.contains("open")) return;
 
-        if (event.key === "Escape") {
-            closeLightbox();
-        }
-
-        if (event.key === "ArrowRight") {
-            showNextPhoto();
-        }
-
-        if (event.key === "ArrowLeft") {
-            showPreviousPhoto();
-        }
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowRight") showNextPhoto();
+        if (event.key === "ArrowLeft") showPreviousPhoto();
     });
 
 
@@ -233,27 +357,25 @@ document.addEventListener("DOMContentLoaded", function () {
     let touchStartX = 0;
     let touchEndX = 0;
 
-    lightbox.addEventListener("touchstart", function (event) {
+    if (lightbox) {
 
-        touchStartX = event.changedTouches[0].screenX;
+        lightbox.addEventListener("touchstart", function (event) {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
 
-    }, { passive: true });
+        lightbox.addEventListener("touchend", function (event) {
 
-    lightbox.addEventListener("touchend", function (event) {
+            touchEndX = event.changedTouches[0].screenX;
 
-        touchEndX = event.changedTouches[0].screenX;
+            const difference = touchEndX - touchStartX;
 
-        const difference = touchEndX - touchStartX;
+            if (Math.abs(difference) < 50) return;
 
-        if (Math.abs(difference) < 50) return;
+            if (difference < 0) showNextPhoto();
+            else showPreviousPhoto();
 
-        if (difference < 0) {
-            showNextPhoto();
-        } else {
-            showPreviousPhoto();
-        }
-
-    }, { passive: true });
+        }, { passive: true });
+    }
 
 
     // =====================================
@@ -270,18 +392,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 entries.forEach(function (entry) {
 
                     if (entry.isIntersecting) {
-
                         entry.target.classList.add("visible");
-
                         revealObserver.unobserve(entry.target);
                     }
 
                 });
 
             },
-            {
-                threshold: 0.12
-            }
+            { threshold: 0.12 }
         );
 
         revealElements.forEach(function (element) {
@@ -303,8 +421,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const scrollProgress = document.getElementById("scrollProgress");
     const backToTop = document.getElementById("backToTop");
-
-    // Active navigation
     const pageSections = document.querySelectorAll("main section[id]");
 
     function updateScrollElements() {
@@ -314,25 +430,22 @@ document.addEventListener("DOMContentLoaded", function () {
         const scrollHeight =
             document.documentElement.scrollHeight - window.innerHeight;
 
-        const progress =
-            scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+        const progress = scrollHeight > 0
+            ? (scrollTop / scrollHeight) * 100
+            : 0;
 
-        scrollProgress.style.width = progress + "%";
-
-
-        // Back to top visibility
-        if (scrollTop > 400) {
-
-            backToTop.classList.add("show");
-
-        } else {
-
-            backToTop.classList.remove("show");
-
+        if (scrollProgress) {
+            scrollProgress.style.width = progress + "%";
         }
 
+        if (backToTop) {
+            if (scrollTop > 400) {
+                backToTop.classList.add("show");
+            } else {
+                backToTop.classList.remove("show");
+            }
+        }
 
-        // Active navigation link
         let currentSection = "";
 
         pageSections.forEach(function (section) {
@@ -356,9 +469,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    window.addEventListener("scroll", updateScrollElements, {
-        passive: true
-    });
+    window.addEventListener("scroll", updateScrollElements, { passive: true });
 
     updateScrollElements();
 
@@ -367,13 +478,13 @@ document.addEventListener("DOMContentLoaded", function () {
     // BACK TO TOP
     // =====================================
 
-    backToTop.addEventListener("click", function () {
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
+    if (backToTop) {
+        backToTop.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
         });
-
-    });
+    }
 
 });
